@@ -57,7 +57,7 @@ const jsonld = {
       '@id': `${SITE_URL}#catalog`,
       url: SITE_URL,
       name: `ZCode 官方插件跨 agent 可移植性矩阵 · ${total} 个插件`,
-      description: '可搜索的插件导航：真实图标、三档可移植性判定、逐条缺口原因，数据每日自动跟随上游更新。',
+      description: '可搜索的插件导航：真实图标、三档可移植性判定、逐条缺口原因，数据每周自动跟随上游更新。',
       inLanguage: 'zh-CN',
       isPartOf: { '@id': `${SITE_URL}#website` },
       dateModified: catalog.generatedAt,
@@ -98,7 +98,7 @@ fs.writeFileSync(
   path.join(dist, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    `  <url><loc>${SITE_URL}</loc><lastmod>${lastmod}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>\n` +
+    `  <url><loc>${SITE_URL}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n` +
     '</urlset>\n',
   'utf8',
 );

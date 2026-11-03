@@ -2,7 +2,7 @@ name: sync-upstream
 
 on:
   schedule:
-    - cron: '7 5 * * *' # daily 05:07 UTC = 13:07 Beijing (offset from the sibling repos)
+    - cron: '7 5 * * 1' # weekly Monday 05:07 UTC = 13:07 Asia/Hong_Kong
   workflow_dispatch: {}
 
 permissions:

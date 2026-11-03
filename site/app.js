@@ -153,7 +153,7 @@ function renderGrid() {
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter') open(); });
   });
   const inMarket = CATALOG.plugins.filter((p) => p.inClaudeMarket).length;
-  $('#count').textContent = `显示 ${fmt(list.length)} / ${fmt(ITEMS.length)} 个插件 · 一键市场 ${inMarket} 个（只列「直接可用」） · 数据每日自动同步`;
+  $('#count').textContent = `显示 ${fmt(list.length)} / ${fmt(ITEMS.length)} 个插件 · 一键市场 ${inMarket} 个（只列「直接可用」） · 数据每周自动同步`;
 }
 
 function capRow(label, value) {

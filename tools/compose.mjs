@@ -213,7 +213,7 @@ const catalogPlugins = dirs
 writeJson(path.join(DATA_DIR, 'catalog.json'), {
   // Same reason as sync.mjs: derived from the upstream commit, never the clock.
   // catalog.json is the input to the site build and the README matrix, and a
-  // wall-clock stamp alone is enough to make the daily workflow commit nothing
+  // wall-clock stamp alone is enough to make the sync workflow commit nothing
   // but a timestamp.
   generatedAt: portability.syncedAt,
   upstream: cfg.upstreamRepo,

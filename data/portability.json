@@ -1,20 +1,20 @@
 {
   "upstream": "zai-org/zcode-plugins",
-  "sha": "0cc58d6aa29644f50af1d7ac2fa4c4eb7ada95d9",
-  "syncedAt": "2026-10-29T17:46:16+08:00",
+  "sha": "7c976c66f8c35e55810fac3684172f5ec96d2d68",
+  "syncedAt": "2026-11-24T15:04:53+08:00",
   "counts": {
-    "total": 54,
-    "clean": 20,
-    "degraded": 2,
-    "skillsOnly": 9,
-    "blockedHost": 8,
+    "total": 60,
+    "clean": 18,
+    "degraded": 3,
+    "skillsOnly": 15,
+    "blockedHost": 9,
     "blockedUnbuilt": 15,
-    "portableAfterRewrite": 15,
-    "usableNow": 31,
+    "portableAfterRewrite": 22,
+    "usableNow": 36,
     "bundledOnly": 17,
-    "manifestUpstream": 26,
-    "manifestGenerated": 28,
-    "manifestStripped": 0
+    "manifestUpstream": 25,
+    "manifestGenerated": 35,
+    "manifestStripped": 6
   },
   "rules": {
     "clean": "运行时表面完全不引用 ZCode 专属变量，可直接复制到其它 agent 使用。",
@@ -864,6 +864,45 @@
       ]
     },
     {
+      "name": "happyhorse-video",
+      "dir": "plugins/happyhorse-video",
+      "version": "0.1.1",
+      "displayName": "happyhorse-video",
+      "descriptionZh": "根据文字或参考图片生成视频，适合制作广告、社媒短片和创意视频。",
+      "descriptionEn": "Generate videos from text or reference images. Create ads, social clips, and creative videos.",
+      "category": null,
+      "requiresPaidPlan": false,
+      "tier": "skills-only",
+      "portableAfterRewrite": true,
+      "reasons": [
+        "ZCode 版靠 1 个宿主托管 MCP（happyhorse_video）提供数据，本仓库生成清单时已把这层移除：技能照常可用，托管数据能力不可用"
+      ],
+      "claude": {
+        "source": "generated",
+        "identical": false,
+        "stripped": [
+          "happyhorse_video"
+        ],
+        "plainMcp": false,
+        "sticky": [],
+        "mcpServers": []
+      },
+      "zcodeMcpServers": [
+        "happyhorse_video"
+      ],
+      "components": {
+        "declared": [],
+        "skills": 1,
+        "agents": 0,
+        "commands": 0,
+        "hooks": false,
+        "ui": false
+      },
+      "hookFormat": null,
+      "mcpServers": [],
+      "mcpDeps": []
+    },
+    {
       "name": "hexin",
       "dir": "plugins/hexin",
       "version": "0.1.0",
@@ -954,6 +993,84 @@
       "mcpDeps": []
     },
     {
+      "name": "hi3d-3d",
+      "dir": "plugins/hi3d-3d",
+      "version": "0.1.0",
+      "displayName": "hi3d-3d",
+      "descriptionZh": "将单张或多视角图片转换为 3D 模型，支持贴图和模型拆件，便于继续编辑或制作 3D 资产。",
+      "descriptionEn": "Turn single or multi-view images into 3D models, add textures, and split models into parts for further editing and asset creation.",
+      "category": null,
+      "requiresPaidPlan": false,
+      "tier": "skills-only",
+      "portableAfterRewrite": true,
+      "reasons": [
+        "ZCode 版靠 1 个宿主托管 MCP（hi3d_3d）提供数据，本仓库生成清单时已把这层移除：技能照常可用，托管数据能力不可用"
+      ],
+      "claude": {
+        "source": "generated",
+        "identical": false,
+        "stripped": [
+          "hi3d_3d"
+        ],
+        "plainMcp": false,
+        "sticky": [],
+        "mcpServers": []
+      },
+      "zcodeMcpServers": [
+        "hi3d_3d"
+      ],
+      "components": {
+        "declared": [],
+        "skills": 1,
+        "agents": 0,
+        "commands": 0,
+        "hooks": false,
+        "ui": false
+      },
+      "hookFormat": null,
+      "mcpServers": [],
+      "mcpDeps": []
+    },
+    {
+      "name": "hyper3d-3d",
+      "dir": "plugins/hyper3d-3d",
+      "version": "0.1.0",
+      "displayName": "hyper3d-3d",
+      "descriptionZh": "根据文字或参考图片生成 3D 模型，支持低模（Smart Low Poly）、重新贴图、骨骼绑定和预设动画，适合制作角色、道具和 3D 展示素材。",
+      "descriptionEn": "Generate 3D models from text or reference images, create Smart Low Poly models, retexture existing models, and add rigs and preset animations for characters, props, and 3D presentations.",
+      "category": null,
+      "requiresPaidPlan": false,
+      "tier": "skills-only",
+      "portableAfterRewrite": true,
+      "reasons": [
+        "ZCode 版靠 1 个宿主托管 MCP（hyper3d_3d）提供数据，本仓库生成清单时已把这层移除：技能照常可用，托管数据能力不可用"
+      ],
+      "claude": {
+        "source": "generated",
+        "identical": false,
+        "stripped": [
+          "hyper3d_3d"
+        ],
+        "plainMcp": false,
+        "sticky": [],
+        "mcpServers": []
+      },
+      "zcodeMcpServers": [
+        "hyper3d_3d"
+      ],
+      "components": {
+        "declared": [],
+        "skills": 1,
+        "agents": 0,
+        "commands": 0,
+        "hooks": false,
+        "ui": false
+      },
+      "hookFormat": null,
+      "mcpServers": [],
+      "mcpDeps": []
+    },
+    {
       "name": "hyper3d-rodin",
       "dir": "plugins/hyper3d-rodin",
       "version": "0.1.1",
@@ -996,6 +1113,45 @@
           "missing": []
         }
       ],
+      "mcpDeps": []
+    },
+    {
+      "name": "image-generation",
+      "dir": "plugins/image-generation",
+      "version": "0.1.2",
+      "displayName": "image-generation",
+      "descriptionZh": "ZCode 官方生图：用文字生成图片，或按一张参考图改图，结果保存到工作区。",
+      "descriptionEn": "Official ZCode image generation: create an image from text, or edit one reference image, and save it to the workspace.",
+      "category": null,
+      "requiresPaidPlan": false,
+      "tier": "skills-only",
+      "portableAfterRewrite": true,
+      "reasons": [
+        "ZCode 版靠 1 个宿主托管 MCP（image_generation）提供数据，本仓库生成清单时已把这层移除：技能照常可用，托管数据能力不可用"
+      ],
+      "claude": {
+        "source": "generated",
+        "identical": false,
+        "stripped": [
+          "image_generation"
+        ],
+        "plainMcp": false,
+        "sticky": [],
+        "mcpServers": []
+      },
+      "zcodeMcpServers": [
+        "image_generation"
+      ],
+      "components": {
+        "declared": [],
+        "skills": 1,
+        "agents": 0,
+        "commands": 0,
+        "hooks": false,
+        "ui": false
+      },
+      "hookFormat": null,
+      "mcpServers": [],
       "mcpDeps": []
     },
     {
@@ -1048,7 +1204,7 @@
     {
       "name": "jupyter-notebook",
       "dir": "plugins/jupyter-notebook",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "displayName": "jupyter-notebook",
       "descriptionZh": "在对话侧栏打开 Jupyter Notebook：连接已有的 Jupyter Server 或为工作区启动一个，Agent 与用户一起编辑和运行 cell。",
       "descriptionEn": "Work on Jupyter notebooks in a side panel: connect to a running Jupyter Server or start one for the workspace, and edit and run cells together with the agent.",
@@ -1204,6 +1360,45 @@
       "components": {
         "declared": [],
         "skills": 2,
+        "agents": 0,
+        "commands": 0,
+        "hooks": false,
+        "ui": false
+      },
+      "hookFormat": null,
+      "mcpServers": [],
+      "mcpDeps": []
+    },
+    {
+      "name": "meshy-3d",
+      "dir": "plugins/meshy-3d",
+      "version": "0.1.0",
+      "displayName": "meshy-3d",
+      "descriptionZh": "根据文字或图片生成 3D 模型，支持贴图、减面、格式转换、人形角色绑骨与预设动画，适合制作游戏资产和 3D 展示素材。",
+      "descriptionEn": "Generate 3D models from text or images, with texturing, mesh simplification, format conversion, humanoid rigging, and preset animations.",
+      "category": null,
+      "requiresPaidPlan": false,
+      "tier": "skills-only",
+      "portableAfterRewrite": true,
+      "reasons": [
+        "ZCode 版靠 1 个宿主托管 MCP（meshy_3d）提供数据，本仓库生成清单时已把这层移除：技能照常可用，托管数据能力不可用"
+      ],
+      "claude": {
+        "source": "generated",
+        "identical": false,
+        "stripped": [
+          "meshy_3d"
+        ],
+        "plainMcp": false,
+        "sticky": [],
+        "mcpServers": []
+      },
+      "zcodeMcpServers": [
+        "meshy_3d"
+      ],
+      "components": {
+        "declared": [],
+        "skills": 1,
         "agents": 0,
         "commands": 0,
         "hooks": false,
@@ -1582,6 +1777,55 @@
       "mcpDeps": []
     },
     {
+      "name": "rfauto",
+      "dir": "external_plugins/rfauto",
+      "version": "0.1.0",
+      "displayName": "RFAuto",
+      "descriptionZh": "把 RFAuto 射频/微波 EDA 框架接入 ZCode 会话：提供 208 个 MCP 工具（器件综合、仿真作业、质量门、结果判读），另附一个判读裁判 agent 和 7 张器件技能卡。所有物理数字都出自 RFAuto 确定性内核与求解器，不由模型生成。",
+      "descriptionEn": "Drive the RFAuto RF/microwave EDA framework from any ZCode session: 208 deterministic MCP tools covering device synthesis, simulation jobs, quality gates, and result verdicts, plus a judge agent and device skill cards. Every physical number comes from the RFAuto deterministic kernel and solvers, never from the model.",
+      "category": null,
+      "requiresPaidPlan": false,
+      "tier": "blocked-host",
+      "portableAfterRewrite": false,
+      "reasons": [
+        "MCP 依赖 ZCode 宿主变量启动（rfauto）"
+      ],
+      "claude": {
+        "source": "generated",
+        "identical": true,
+        "stripped": [],
+        "plainMcp": true,
+        "sticky": [],
+        "mcpServers": [
+          "rfauto"
+        ]
+      },
+      "zcodeMcpServers": [
+        "rfauto"
+      ],
+      "components": {
+        "declared": [],
+        "skills": 9,
+        "agents": 1,
+        "commands": 1,
+        "hooks": false,
+        "ui": false
+      },
+      "hookFormat": null,
+      "mcpServers": [
+        {
+          "name": "rfauto",
+          "transport": "stdio",
+          "command": "python",
+          "kind": "host-vars",
+          "missing": []
+        }
+      ],
+      "mcpDeps": [
+        "python"
+      ]
+    },
+    {
       "name": "ruic-card",
       "dir": "external_plugins/ruic-card",
       "version": "1.1.1",
@@ -1896,7 +2140,7 @@
     {
       "name": "unity",
       "dir": "plugins/unity",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "displayName": "unity",
       "descriptionZh": "在 Unity 中搭建游戏场景、编辑物体和资源、编写 C# 脚本，运行并调试游戏原型。",
       "descriptionEn": "Build game scenes in Unity, edit objects and assets, write C# scripts, and run and debug gameplay prototypes.",
@@ -2064,15 +2308,18 @@
     {
       "name": "video-agent-kit",
       "dir": "plugins/video-agent-kit",
-      "version": "0.4.3",
+      "version": "0.5.1",
       "displayName": "video-agent-kit",
-      "descriptionZh": "自动化视频剪辑工具包: 标准云端语音转录与合成、完整视频抽帧理解、局部复看、时间线、预览渲染、QC 和 TTS。",
-      "descriptionEn": "Automated video editing toolkit: standard cloud speech transcription and synthesis, full video frame extraction and understanding, local re-inspection, timeline, preview rendering, QC, and TTS.",
+      "descriptionZh": "一体化视频插件：视频理解与检索研究、剪辑、字幕、口播精简、电影解说与足球/篮球/英雄联盟赛事解说、单集与连续剧视频创作、人物替换，以及从录屏复刻网站/游戏/全栈应用；语音识别、配音与生成服务均通过已登录的 ZCode 账号调用 ZCode ToolHub，全部能力共享一套媒体工具与证据。",
+      "descriptionEn": "Unified video plugin: understanding and research, editing, subtitles, talking-head condensing, narrated movie and soccer/basketball/LoL match recaps, standalone and serial video creation, person replacement, and replicating websites/games/full-stack apps from screen recordings; speech recognition, voiceover and generation run through ZCode ToolHub on the signed-in ZCode account, and every capability shares one set of media tools and evidence.",
       "category": null,
       "requiresPaidPlan": false,
-      "tier": "clean",
+      "tier": "degraded",
       "portableAfterRewrite": true,
-      "reasons": [],
+      "reasons": [
+        "hooks 命令里写死 `${ZCODE_PLUGIN_ROOT}`，其它 agent 不会展开该变量",
+        "2 个文件硬编码 ZCode 宿主变量（hooks/hooks.json、hooks/replicate/hook_common.py）"
+      ],
       "claude": {
         "source": "upstream",
         "identical": false,
@@ -2080,16 +2327,18 @@
         "plainMcp": true,
         "sticky": [],
         "mcpServers": [
-          "video-edit"
+          "video-edit",
+          "runtime"
         ]
       },
       "zcodeMcpServers": [
-        "video-edit"
+        "video-edit",
+        "runtime"
       ],
       "components": {
         "declared": [],
-        "skills": 5,
-        "agents": 0,
+        "skills": 14,
+        "agents": 7,
         "commands": 2,
         "hooks": true,
         "ui": false
@@ -2099,12 +2348,19 @@
           "hooks/hooks.json"
         ],
         "zcodeProcessType": false,
-        "needsHost": false,
+        "needsHost": true,
         "missing": []
       },
       "mcpServers": [
         {
           "name": "video-edit",
+          "transport": "stdio",
+          "command": "python3",
+          "kind": "portable",
+          "missing": []
+        },
+        {
+          "name": "runtime",
           "transport": "stdio",
           "command": "python3",
           "kind": "portable",
@@ -2116,67 +2372,43 @@
       ]
     },
     {
-      "name": "video2code",
-      "dir": "plugins/video2code",
-      "version": "0.6.1",
-      "displayName": "video2code",
-      "descriptionZh": "基于 ZCode 内置 Browser Use WebView 录制 WebM 并用 ffmpeg 转成 MP4/URL 复刻；无需 Playwright 或外部 Chromium",
-      "descriptionEn": "Records WebM through ZCode's built-in Browser Use WebView and converts it to MP4 with ffmpeg for video/URL replication; no Playwright or external Chromium required.",
+      "name": "video-generation",
+      "dir": "plugins/video-generation",
+      "version": "0.3.0",
+      "displayName": "video-generation",
+      "descriptionZh": "ZCode 官方视频生成：用文字生成短视频，或按参考素材、首尾帧生成，结果保存到工作区。",
+      "descriptionEn": "Official ZCode video generation: create a short video from text, reference media, or first/last frames, and save it to the workspace.",
       "category": null,
       "requiresPaidPlan": false,
-      "tier": "clean",
+      "tier": "skills-only",
       "portableAfterRewrite": true,
-      "reasons": [],
+      "reasons": [
+        "ZCode 版靠 1 个宿主托管 MCP（video_generation）提供数据，本仓库生成清单时已把这层移除：技能照常可用，托管数据能力不可用"
+      ],
       "claude": {
-        "source": "upstream",
-        "identical": true,
-        "stripped": [],
-        "plainMcp": true,
+        "source": "generated",
+        "identical": false,
+        "stripped": [
+          "video_generation"
+        ],
+        "plainMcp": false,
         "sticky": [],
-        "mcpServers": [
-          "runtime",
-          "video"
-        ]
+        "mcpServers": []
       },
       "zcodeMcpServers": [
-        "runtime",
-        "video"
+        "video_generation"
       ],
       "components": {
         "declared": [],
-        "skills": 6,
+        "skills": 1,
         "agents": 0,
-        "commands": 4,
-        "hooks": true,
+        "commands": 0,
+        "hooks": false,
         "ui": false
       },
-      "hookFormat": {
-        "files": [
-          "hooks/hooks.json"
-        ],
-        "zcodeProcessType": false,
-        "needsHost": false,
-        "missing": []
-      },
-      "mcpServers": [
-        {
-          "name": "runtime",
-          "transport": "stdio",
-          "command": "python3",
-          "kind": "portable",
-          "missing": []
-        },
-        {
-          "name": "video",
-          "transport": "stdio",
-          "command": "python3",
-          "kind": "portable",
-          "missing": []
-        }
-      ],
-      "mcpDeps": [
-        "python3"
-      ]
+      "hookFormat": null,
+      "mcpServers": [],
+      "mcpDeps": []
     },
     {
       "name": "watch-positions",

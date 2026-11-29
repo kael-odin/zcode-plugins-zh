@@ -43,9 +43,13 @@ if (!portability || !catalog || !zcodeMarket || !claudeMarket) {
 const dirs = pluginDirs(ROOT, cfg.trees);
 const names = new Set(dirs.map((d) => d.name));
 
-// 1 -- every mirrored plugin has a Claude manifest
-const noManifest = dirs.filter(({ dir }) => !fs.existsSync(path.join(dir, '.claude-plugin', 'plugin.json')));
-check(noManifest.length === 0, '1 every plugin has .claude-plugin/plugin.json', noManifest.map((d) => d.name).join(', '));
+// 1 -- every marketable plugin has a Claude manifest
+// 档位内的插件必须有清单；档位外的插件由检查 3 / 5d / 5e / 5f 管辖
+// （宿主托管 MCP 的插件保留 ZCode 原件、不生成清单）。
+const tierByName1 = new Set(catalog.plugins.filter((p) => (catalog.marketTiers ?? ['clean']).includes(p.tier)).map((p) => p.name));
+const noManifest = dirs.filter(({ name, dir }) =>
+  tierByName1.has(name) && !fs.existsSync(path.join(dir, '.claude-plugin', 'plugin.json')));
+check(noManifest.length === 0, `1 every marketable plugin has .claude-plugin/plugin.json (${dirs.length} mirrored)`, noManifest.map((d) => d.name).join(', '));
 
 // 2 -- upstream variants are untouched (compare against the pinned commit)
 const tracked = new Set();
@@ -73,11 +77,25 @@ if (hasGit(UPSTREAM_DIR)) {
 }
 
 // 3 -- generated variants are byte copies
+// 每个 ZCode-only 插件要么有一份与 ZCode 清单逐字节相等的生成清单，
+// 要么（宿主托管 MCP、档位之外）完全没有生成清单——那种剥离型文件
+// 只有市场会消费，档位外不允许存在。
+const tierByName = new Set(catalog.plugins.filter((p) => (catalog.marketTiers ?? ['clean']).includes(p.tier)).map((p) => p.name));
 const generated = dirs.filter(({ name }) => !tracked.has(name));
-const notCopy = generated.filter(({ dir }) =>
-  !fs.readFileSync(path.join(dir, '.claude-plugin', 'plugin.json'))
-    .equals(fs.readFileSync(path.join(dir, '.zcode-plugin', 'plugin.json'))));
-check(notCopy.length === 0, `3 generated variants are byte copies (${generated.length})`, notCopy.map((d) => d.name).join(', '));
+const notCopy = [];
+const onDisk = [];
+for (const { name, dir } of generated) {
+  const target = path.join(dir, '.claude-plugin', 'plugin.json');
+  if (!fs.existsSync(target)) {
+    if (tierByName.has(name)) notCopy.push(`${name}: in a market tier but has no generated manifest`);
+    continue;
+  }
+  onDisk.push(name);
+  if (!fs.readFileSync(target).equals(fs.readFileSync(path.join(dir, '.zcode-plugin', 'plugin.json')))) {
+    notCopy.push(name);
+  }
+}
+check(notCopy.length === 0, `3 generated variants are byte copies (${generated.length})`, notCopy.join(', '));
 
 // 4 -- marketplaces
 const zcodeListed = zcodeMarket.plugins ?? [];
@@ -148,7 +166,7 @@ const tierSum = tiers.clean + tiers.degraded + tiers.skillsOnly + tiers.blockedH
 check(tierSum === catalog.total, '5a tier counts sum to total', `${tierSum} != ${catalog.total}`);
 check(catalog.total === dirs.length, '5b catalog covers every mirrored dir', `${catalog.total} != ${dirs.length}`);
 check(tiers.manifestsFromUpstream === tracked.size, '5c catalog reports the upstream manifest count', `${tiers.manifestsFromUpstream} != ${tracked.size}`);
-check(tiers.manifestsGenerated === generated.length, '5d catalog reports the generated manifest count', `${tiers.manifestsGenerated} != ${generated.length}`);
+check(tiers.manifestsGenerated === onDisk.length, '5d catalog reports the generated manifest count', `${tiers.manifestsGenerated} != ${onDisk.length}`);
 check(tiers.manifestsGeneratedRewritten === 0, '5e no generated manifest was rewritten', `${tiers.manifestsGeneratedRewritten} rewritten`);
 check(tiers.manifestStripped === 0, '5f no hosted MCP server was stripped', `${tiers.manifestStripped} stripped`);
 check(tiers.zcodeListed === zcodeListed.length && tiers.zcodeUnlisted === zcodeUnlisted.length, '5g catalog market counts match', '');

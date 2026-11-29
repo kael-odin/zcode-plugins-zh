@@ -69,6 +69,7 @@ const published = (name) => upstreamEntry.has(name);
 
 const generated = [];
 const upstreamVariants = [];
+const stripSkipped = [];
 
 for (const { name, dir } of dirs) {
   const view = claudeView(dir);
@@ -78,6 +79,14 @@ for (const { name, dir } of dirs) {
   }
   const target = path.join(dir, '.claude-plugin', 'plugin.json');
   const source = path.join(dir, '.zcode-plugin', 'plugin.json');
+  // 字节复制型清单对所有非 upstream 插件照常生成（无损便利副本）。
+  // 唯独「需要剥离宿主托管 MCP」的插件：剥离型清单只有市场清单会消费，
+  // 档位之外的插件不做剥离改写、也不留残留清单（否则「生成 == 字节复制」失真）。
+  if (view.stripped.length && !marketTiers.includes(portabilityByName.get(name)?.tier)) {
+    stripSkipped.push(name);
+    if (fs.existsSync(target)) fs.rmSync(target);
+    continue;
+  }
   const bytes = view.bytes ?? Buffer.from(`${JSON.stringify(view.manifest, null, 2)}\n`);
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, bytes);
@@ -86,6 +95,9 @@ for (const { name, dir } of dirs) {
     throw new Error(`${name}: expected a byte copy of the ZCode manifest, hash differs`);
   }
   generated.push({ name, sha256: sha, identical: view.identical, stripped: view.stripped });
+}
+if (stripSkipped.length) {
+  console.log(`[compose] ${stripSkipped.length} hosted-MCP plugins stay ZCode-only (tier outside ${marketTiers.join('/')}): ${stripSkipped.join(', ')}`);
 }
 
 // ---------------------------------------------------------------------------
@@ -235,6 +247,9 @@ writeJson(path.join(DATA_DIR, 'catalog.json'), {
     manifestsGenerated: generated.length,
     manifestsGeneratedRewritten: generated.filter((g) => !g.identical).length,
     manifestsGeneratedByteCopies: generated.filter((g) => g.identical).length,
+    // portability.counts 里的 stripped 是对全部插件的假设性评估（不落盘）；
+    // 这里的承诺只对真正写出的清单成立。
+    manifestStripped: generated.filter((g) => g.stripped.length).length,
   },
   rules: portability.rules,
   plugins: catalogPlugins,

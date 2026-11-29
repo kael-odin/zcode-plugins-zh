@@ -45,11 +45,11 @@ ZCode 自带官方市场，这些插件本来就在里面，装本仓没有额�
 
 <!-- matrix:begin -->
 
-**54 个插件 = 20 个直接可用 / 2 个降级可用 / 9 个仅技能可用 / 8 个受阻于宿主 / 15 个受阻于未构建**
+**60 个插件 = 18 个直接可用 / 3 个降级可用 / 15 个仅技能可用 / 9 个受阻于宿主 / 15 个受阻于未构建**
 
-口径：`20 / 2 / 9 / 8 / 15`　·　Claude 清单：26 个由上游自带，28 个由本仓库按 ZCode 清单逐字生成（改写 0 个、剥离托管 MCP 0 个）。
+口径：`18 / 3 / 15 / 9 / 15`　·　Claude 清单：25 个由上游自带，29 个由本仓库按 ZCode 清单逐字生成（改写 0 个、剥离托管 MCP 0 个）。
 
-### ✅ 直接可用（20）
+### ✅ 直接可用（18）
 
 装进 Claude Code / Codex 后行为与 ZCode 下一致：技能、命令、代理、可移植 MCP 全在。
 
@@ -72,24 +72,23 @@ ZCode 自带官方市场，这些插件本来就在里面，装本仓没有额�
 | [`tencent-meeting-cli`](plugins/tencent-meeting-cli) | 2 | · | · | · | — |
 | [`unity`](plugins/unity) | 2 | · | · | · | — |
 | [`unreal-engine`](plugins/unreal-engine) | 3 | · | · | `unreal-mcp` (http) | — |
-| [`video-agent-kit`](plugins/video-agent-kit) | 5 | 2 | · | `video-edit` (stdio) | — |
-| [`video2code`](plugins/video2code) | 6 | 4 | · | `runtime` (stdio)<br>`video` (stdio) | — |
 | [`wecom-cli`](plugins/wecom-cli) | 2 | · | · | · | — |
 
-### ⚠️ 部分可用（11）
+### ⚠️ 部分可用（18）
 
 插件能装、技能能跑，但下面「在 Claude Code 里」这一列写的能力拿不到。合计 = 2 个降级 + 9 个仅技能。
 
-#### 降级可用（2）
+#### 降级可用（3）
 
 只是个别组件撞上 ZCode 专有格式，其余照常。
 
 | 插件 | 技能 | 命令 | 代理 | MCP | 在 Claude Code 里 |
 | --- | --: | --: | --: | --- | --- |
 | [`tripo-3d`](plugins/tripo-3d) | 2 | · | · | `tripo` (http) | hooks 使用 ZCode 专有 `type:"process"` + `args` 结构，Claude Code 只认 `type:"command"` + 单条命令字符串，这些 hook 不会执行 |
+| [`video-agent-kit`](plugins/video-agent-kit) | 14 | 2 | 7 | `video-edit` (stdio)<br>`runtime` (stdio) | hooks 命令里写死 `${ZCODE_PLUGIN_ROOT}` |
 | [`zcode-mcp-app-dev`](plugins/zcode-mcp-app-dev) | 1 | · | · | · | 1 个文件硬编码 ZCode 宿主变量 |
 
-#### 仅技能可用（9）
+#### 仅技能可用（15）
 
 技能全部可用；这些插件的 MCP 由 ZCode 宿主托管、不开源，其它 agent 里没有对应实现。
 
@@ -97,19 +96,25 @@ ZCode 自带官方市场，这些插件本来就在里面，装本仓没有额�
 | --- | --: | --: | --: | --- | --- |
 | [`assess-credit`](plugins/assess-credit) | 6 | 4 | 1 | · | 技能可用；宿主托管 MCP 不可用 |
 | [`find-clients`](plugins/find-clients) | 6 | 4 | 1 | · | 技能可用；宿主托管 MCP 不可用 |
+| [`happyhorse-video`](plugins/happyhorse-video) | 1 | · | · | · | 技能可用；宿主托管 MCP 不可用 |
+| [`hi3d-3d`](plugins/hi3d-3d) | 1 | · | · | · | 技能可用；宿主托管 MCP 不可用 |
+| [`hyper3d-3d`](plugins/hyper3d-3d) | 1 | · | · | · | 技能可用；宿主托管 MCP 不可用 |
+| [`image-generation`](plugins/image-generation) | 1 | · | · | · | 技能可用；宿主托管 MCP 不可用 |
+| [`meshy-3d`](plugins/meshy-3d) | 1 | · | · | · | 技能可用；宿主托管 MCP 不可用 |
 | [`model-deals`](plugins/model-deals) | 6 | 4 | 1 | · | 技能可用；宿主托管 MCP 不可用 |
 | [`pick-funds`](plugins/pick-funds) | 7 | 5 | 1 | · | 技能可用；宿主托管 MCP 不可用 |
 | [`read-macro`](plugins/read-macro) | 6 | 4 | 1 | · | 技能可用；宿主托管 MCP 不可用 |
 | [`run-fpa`](plugins/run-fpa) | 10 | 8 | 1 | · | 技能可用；宿主托管 MCP 不可用 |
 | [`vet-companies`](plugins/vet-companies) | 5 | 3 | 1 | · | 技能可用；宿主托管 MCP 不可用 |
+| [`video-generation`](plugins/video-generation) | 1 | · | · | · | 技能可用；宿主托管 MCP 不可用 |
 | [`watch-positions`](plugins/watch-positions) | 6 | 4 | 1 | · | 技能可用；宿主托管 MCP 不可用 |
 | [`write-research`](plugins/write-research) | 17 | 13 | 1 | · | 技能可用；宿主托管 MCP 不可用 |
 
-### ❌ 装了也没用（23）
+### ❌ 装了也没用（24）
 
 仍然收录（源码逐字保留，方便你对照阅读或自己补环境），但不建议装进非 ZCode 的 agent。合计 = 8 个受阻于宿主 + 15 个受阻于未构建。
 
-#### 受阻于宿主变量（8）
+#### 受阻于宿主变量（9）
 
 MCP 配置里引用了只有 ZCode 宿主才会展开的变量，换 agent 直接起不来。
 
@@ -121,6 +126,7 @@ MCP 配置里引用了只有 ZCode 宿主才会展开的变量，换 agent 直�
 | [`finance-search`](plugins/finance-search) | · | · | · | `sec-search` (http)<br>`finance-search` (http) | MCP `sec-search、finance-search` 依赖 ZCode 宿主变量，其它 agent 起不来 |
 | [`hexin`](plugins/hexin) | · | · | · | `hexin-stock` (http)<br>`hexin-global-stock` (http)<br>`hexin-index` (http)<br>`hexin-fund` (http)<br>`hexin-bond` (http) | MCP `hexin-stock、hexin-global-stock、hexin-index、hexin-fund、hexin-bond` 依赖 ZCode 宿主变量，其它 agent 起不来 |
 | [`mimosa`](plugins/mimosa) | · | · | · | `mimosa` (stdio) | MCP `mimosa` 依赖 ZCode 宿主变量，其它 agent 起不来 |
+| [`rfauto`](external_plugins/rfauto) | 9 | 1 | 1 | `rfauto` (stdio) | MCP `rfauto` 依赖 ZCode 宿主变量，其它 agent 起不来 |
 | [`tianyancha`](plugins/tianyancha) | · | · | · | `tianyancha` (http) | MCP `tianyancha` 依赖 ZCode 宿主变量，其它 agent 起不来 |
 | [`wind`](plugins/wind) | · | · | · | `wind-stock` (http)<br>`wind-index` (http)<br>`wind-fund` (http)<br>`wind-bond` (http)<br>`wind-economic` (http)<br>`wind-docs` (http)<br>`wind-global-stock` (http) | MCP `wind-stock、wind-index、wind-fund、wind-bond、wind-economic、wind-docs、wind-global-stock` 依赖 ZCode 宿主变量，其它 agent 起不来 |
 
@@ -201,6 +207,6 @@ tools/              # sync / analyze / compose / fetch-icons / build-site / read
 
 ## 上游与移除请求
 
-镜像基准固定在 `0cc58d6aa29644f50af1d7ac2fa4c4eb7ada95d9`（2026-10-29），由 GitHub Actions 计划在每周一 05:07 UTC（香港时间 13:07）跟进；调度延迟或校验失败时会保留上一份已校验基线。本地 clone 不会自动刷新，需要执行 `git pull --ff-only`。上游为 Apache-2.0，本仓新增内容同样以 Apache-2.0 发布；`ZCode`、`Z.ai` 等名称仅作事实性指代，不暗示背书。
+镜像基准固定在 `7c976c66f8c35e55810fac3684172f5ec96d2d68`（2026-11-24），由 GitHub Actions 计划在每周一 05:07 UTC（香港时间 13:07）跟进；调度延迟或校验失败时会保留上一份已校验基线。本地 clone 不会自动刷新，需要执行 `git pull --ff-only`。上游为 Apache-2.0，本仓新增内容同样以 Apache-2.0 发布；`ZCode`、`Z.ai` 等名称仅作事实性指代，不暗示背书。
 
 完整来源声明、商标说明与**移除请求流程**见 [NOTICE.md](NOTICE.md)：指名路径，确认后 72 小时内删除。

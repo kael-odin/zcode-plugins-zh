@@ -1,37 +1,11 @@
 {
   "sha": "7c976c66f8c35e55810fac3684172f5ec96d2d68",
-  "previousSha": "0cc58d6aa29644f50af1d7ac2fa4c4eb7ada95d9",
+  "previousSha": "7c976c66f8c35e55810fac3684172f5ec96d2d68",
   "syncedAt": "2026-11-24T15:04:53+08:00",
   "pluginCount": 60,
-  "added": [
-    "happyhorse-video",
-    "hi3d-3d",
-    "hyper3d-3d",
-    "image-generation",
-    "meshy-3d",
-    "video-generation",
-    "rfauto"
-  ],
-  "removed": [
-    "video2code"
-  ],
-  "versionBumps": [
-    {
-      "name": "jupyter-notebook",
-      "from": "0.2.0",
-      "to": "0.2.1"
-    },
-    {
-      "name": "unity",
-      "from": "0.1.5",
-      "to": "0.1.6"
-    },
-    {
-      "name": "video-agent-kit",
-      "from": "0.4.3",
-      "to": "0.5.1"
-    }
-  ],
+  "added": [],
+  "removed": [],
+  "versionBumps": [],
   "plugins": [
     {
       "name": "accounting-and-reporting",

@@ -1,19 +1,19 @@
 {
   "upstream": "zai-org/zcode-plugins",
-  "sha": "7c976c66f8c35e55810fac3684172f5ec96d2d68",
-  "syncedAt": "2026-11-24T15:04:53+08:00",
+  "sha": "77a251c34067427c4f2e79486bfd75dcca1c4052",
+  "syncedAt": "2026-12-14T18:07:03+08:00",
   "counts": {
-    "total": 60,
-    "clean": 18,
+    "total": 59,
+    "clean": 17,
     "degraded": 3,
-    "skillsOnly": 15,
-    "blockedHost": 9,
+    "skillsOnly": 6,
+    "blockedHost": 18,
     "blockedUnbuilt": 15,
-    "portableAfterRewrite": 22,
-    "usableNow": 36,
+    "portableAfterRewrite": 14,
+    "usableNow": 26,
     "bundledOnly": 17,
-    "manifestUpstream": 25,
-    "manifestGenerated": 35,
+    "manifestUpstream": 15,
+    "manifestGenerated": 44,
     "manifestStripped": 6
   },
   "rules": {
@@ -25,39 +25,6 @@
     "portableAfterRewrite": "把 `${ZCODE_PLUGIN_ROOT}`/`${ZCODE_PROJECT_DIR}` 逐字替换成 `${CLAUDE_PLUGIN_ROOT}`/`${CLAUDE_PROJECT_DIR}` 后即可用，但需要改动上游字节，本仓库默认不做。"
   },
   "plugins": [
-    {
-      "name": "accounting-and-reporting",
-      "dir": "plugins/accounting-and-reporting",
-      "version": "0.1.1",
-      "displayName": "核算与报告",
-      "descriptionZh": "【企业财务】核算与报告:月结关账检查与阻断项、总账与明细账勾稽及交易级差异归因、科目映射与重分类、内部管理报表编制、三表勾稽复核",
-      "descriptionEn": "Accounting close and statutory reporting off the company's own ledger: month-end close checks, ledger reconciliation to transaction-level root cause, account mapping for consolidation, and statutory statements delivered as review-ready drafts",
-      "category": null,
-      "requiresPaidPlan": false,
-      "tier": "clean",
-      "portableAfterRewrite": true,
-      "reasons": [],
-      "claude": {
-        "source": "upstream",
-        "identical": false,
-        "stripped": [],
-        "plainMcp": false,
-        "sticky": [],
-        "mcpServers": []
-      },
-      "zcodeMcpServers": [],
-      "components": {
-        "declared": [],
-        "skills": 8,
-        "agents": 1,
-        "commands": 5,
-        "hooks": false,
-        "ui": false
-      },
-      "hookFormat": null,
-      "mcpServers": [],
-      "mcpDeps": []
-    },
     {
       "name": "alibaba-cloud-cli",
       "dir": "plugins/alibaba-cloud-cli",
@@ -139,47 +106,6 @@
       "mcpDeps": [
         "sh"
       ]
-    },
-    {
-      "name": "assess-credit",
-      "dir": "plugins/assess-credit",
-      "version": "0.1.2",
-      "displayName": "固收研究",
-      "descriptionZh": "【二级市场】固收研究:债券档案与估值、发行主体信用、收益率曲线与信用利差、信用风险跟踪",
-      "descriptionEn": "Fixed-income and credit research: bond profiles with valuation and duration/convexity/spread, issuer credit assessment, yield-curve and credit-spread analysis, and credit-risk watchlists for onshore bonds",
-      "category": null,
-      "requiresPaidPlan": true,
-      "tier": "skills-only",
-      "portableAfterRewrite": true,
-      "reasons": [
-        "ZCode 版靠 5 个宿主托管 MCP（hexin-bond、wind-bond、wind-economic、tianyancha、wind-docs）提供数据，上游自带的 Claude 变体已把这层移除：技能照常可用，托管数据能力不可用"
-      ],
-      "claude": {
-        "source": "upstream",
-        "identical": false,
-        "stripped": [],
-        "plainMcp": false,
-        "sticky": [],
-        "mcpServers": []
-      },
-      "zcodeMcpServers": [
-        "hexin-bond",
-        "wind-bond",
-        "wind-economic",
-        "tianyancha",
-        "wind-docs"
-      ],
-      "components": {
-        "declared": [],
-        "skills": 6,
-        "agents": 1,
-        "commands": 4,
-        "hooks": false,
-        "ui": false
-      },
-      "hookFormat": null,
-      "mcpServers": [],
-      "mcpDeps": []
     },
     {
       "name": "autoresearch",
@@ -615,19 +541,19 @@
       ]
     },
     {
-      "name": "finance-search",
-      "dir": "plugins/finance-search",
-      "version": "0.1.0",
-      "displayName": "金融聚合搜索",
-      "descriptionZh": "SEC EDGAR 文件检索与财经网页、新闻搜索 MCP 服务。",
-      "descriptionEn": "MCP services for SEC EDGAR filing search and financial web and news search.",
+      "name": "fatianshi",
+      "dir": "plugins/fatianshi",
+      "version": "0.1.1",
+      "displayName": "法天使",
+      "descriptionZh": "检索法天使合同模板，按所选模板准备合同文件。",
+      "descriptionEn": "Find Chinese contract templates in FaTianShi and prepare documents from a selected template.",
       "category": null,
       "requiresPaidPlan": true,
       "tier": "blocked-host",
       "portableAfterRewrite": false,
       "reasons": [
-        "2 个 MCP 服务走 `${ZCODE_BASE_URL}` + ZCode 官方 JWT 鉴权（sec-search、finance-search）",
-        "宿主托管 MCP 声明在根目录 `.mcp.json` 里（sec-search、finance-search），删掉它要改上游字节，本仓库不做"
+        "1 个 MCP 服务走 `${ZCODE_BASE_URL}` + ZCode 官方 JWT 鉴权（templates）",
+        "宿主托管 MCP 声明在根目录 `.mcp.json` 里（templates），删掉它要改上游字节，本仓库不做"
       ],
       "claude": {
         "source": "generated",
@@ -635,16 +561,121 @@
         "stripped": [],
         "plainMcp": true,
         "sticky": [
-          "sec-search",
+          "templates"
+        ],
+        "mcpServers": [
+          "templates"
+        ]
+      },
+      "zcodeMcpServers": [
+        "templates"
+      ],
+      "components": {
+        "declared": [],
+        "skills": 0,
+        "agents": 0,
+        "commands": 0,
+        "hooks": false,
+        "ui": false
+      },
+      "hookFormat": null,
+      "mcpServers": [
+        {
+          "name": "templates",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        }
+      ],
+      "mcpDeps": []
+    },
+    {
+      "name": "finance",
+      "dir": "plugins/finance",
+      "version": "0.4.3",
+      "displayName": "金融分析",
+      "descriptionZh": "金融研究与建模：11 个 Skill、五类独立数据源，以及查询来源的本地保存与回读。",
+      "descriptionEn": "Financial research and modeling with 11 Skills, five independent data sources, and local source capture/readback.",
+      "category": null,
+      "requiresPaidPlan": false,
+      "tier": "blocked-host",
+      "portableAfterRewrite": true,
+      "reasons": [
+        "MCP 依赖 ZCode 宿主变量启动（sources）",
+        "hooks 使用 ZCode 专有 `type:\"process\"` + `args` 结构，Claude Code 只认 `type:\"command\"` + 单条命令字符串，这些 hook 不会执行（技能/命令/MCP 不受影响）",
+        "hooks 命令里写死 `${ZCODE_PLUGIN_ROOT}`，其它 agent 不会展开该变量"
+      ],
+      "claude": {
+        "source": "generated",
+        "identical": true,
+        "stripped": [],
+        "plainMcp": true,
+        "sticky": [],
+        "mcpServers": [
+          "sources"
+        ]
+      },
+      "zcodeMcpServers": [
+        "sources"
+      ],
+      "components": {
+        "declared": [],
+        "skills": 11,
+        "agents": 0,
+        "commands": 0,
+        "hooks": true,
+        "ui": false
+      },
+      "hookFormat": {
+        "files": [
+          "hooks/hooks.json"
+        ],
+        "zcodeProcessType": true,
+        "needsHost": true,
+        "missing": []
+      },
+      "mcpServers": [
+        {
+          "name": "sources",
+          "transport": "stdio",
+          "command": "node",
+          "kind": "host-vars",
+          "missing": []
+        }
+      ],
+      "mcpDeps": [
+        "node"
+      ]
+    },
+    {
+      "name": "finance-search",
+      "dir": "plugins/finance-search",
+      "version": "0.2.2",
+      "displayName": "金融垂搜",
+      "descriptionZh": "金融网页、新闻与研究材料的垂直搜索 MCP 服务。",
+      "descriptionEn": "MCP service for financial web, news, and research-material search.",
+      "category": null,
+      "requiresPaidPlan": true,
+      "tier": "blocked-host",
+      "portableAfterRewrite": false,
+      "reasons": [
+        "1 个 MCP 服务走 `${ZCODE_BASE_URL}` + ZCode 官方 JWT 鉴权（finance-search）",
+        "宿主托管 MCP 声明在根目录 `.mcp.json` 里（finance-search），删掉它要改上游字节，本仓库不做"
+      ],
+      "claude": {
+        "source": "generated",
+        "identical": true,
+        "stripped": [],
+        "plainMcp": true,
+        "sticky": [
           "finance-search"
         ],
         "mcpServers": [
-          "sec-search",
           "finance-search"
         ]
       },
       "zcodeMcpServers": [
-        "sec-search",
         "finance-search"
       ],
       "components": {
@@ -658,13 +689,6 @@
       "hookFormat": null,
       "mcpServers": [
         {
-          "name": "sec-search",
-          "transport": "http",
-          "command": null,
-          "kind": "hosted",
-          "missing": []
-        },
-        {
           "name": "finance-search",
           "transport": "http",
           "command": null,
@@ -672,45 +696,6 @@
           "missing": []
         }
       ],
-      "mcpDeps": []
-    },
-    {
-      "name": "find-clients",
-      "dir": "plugins/find-clients",
-      "version": "0.1.2",
-      "displayName": "对公获客",
-      "descriptionZh": "【一级市场与银行】对公营销:按区域/产业链/园区筛选目标客户、园区与集群扫描、商机线索、客户全景画像",
-      "descriptionEn": "Corporate-banking client acquisition: prospect screening by region, industry chain, park and cluster, business-opportunity scanning, and full client portraits combining registry, relationships, opportunity signals and risk",
-      "category": null,
-      "requiresPaidPlan": true,
-      "tier": "skills-only",
-      "portableAfterRewrite": true,
-      "reasons": [
-        "ZCode 版靠 3 个宿主托管 MCP（tianyancha、finance-search、wind-docs）提供数据，上游自带的 Claude 变体已把这层移除：技能照常可用，托管数据能力不可用"
-      ],
-      "claude": {
-        "source": "upstream",
-        "identical": false,
-        "stripped": [],
-        "plainMcp": false,
-        "sticky": [],
-        "mcpServers": []
-      },
-      "zcodeMcpServers": [
-        "tianyancha",
-        "finance-search",
-        "wind-docs"
-      ],
-      "components": {
-        "declared": [],
-        "skills": 6,
-        "agents": 1,
-        "commands": 4,
-        "hooks": false,
-        "ui": false
-      },
-      "hookFormat": null,
-      "mcpServers": [],
       "mcpDeps": []
     },
     {
@@ -905,7 +890,7 @@
     {
       "name": "hexin",
       "dir": "plugins/hexin",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "同花顺",
       "descriptionZh": "同花顺股票、海外股票、指数、基金与债券数据 MCP 服务。",
       "descriptionEn": "MCP services for RoyalFlush iFinD stock, global stock, index, fund, and bond data.",
@@ -1202,6 +1187,56 @@
       ]
     },
     {
+      "name": "jianwei",
+      "dir": "plugins/jianwei",
+      "version": "0.1.1",
+      "displayName": "见微数据",
+      "descriptionZh": "检索见微数据的上市公司与债券公告，以及 IPO 审核记录。",
+      "descriptionEn": "Search company and bond announcements and IPO review records in Jianwei Data.",
+      "category": null,
+      "requiresPaidPlan": true,
+      "tier": "blocked-host",
+      "portableAfterRewrite": false,
+      "reasons": [
+        "1 个 MCP 服务走 `${ZCODE_BASE_URL}` + ZCode 官方 JWT 鉴权（jianwei）",
+        "宿主托管 MCP 声明在根目录 `.mcp.json` 里（jianwei），删掉它要改上游字节，本仓库不做"
+      ],
+      "claude": {
+        "source": "generated",
+        "identical": true,
+        "stripped": [],
+        "plainMcp": true,
+        "sticky": [
+          "jianwei"
+        ],
+        "mcpServers": [
+          "jianwei"
+        ]
+      },
+      "zcodeMcpServers": [
+        "jianwei"
+      ],
+      "components": {
+        "declared": [],
+        "skills": 0,
+        "agents": 0,
+        "commands": 0,
+        "hooks": false,
+        "ui": false
+      },
+      "hookFormat": null,
+      "mcpServers": [
+        {
+          "name": "jianwei",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        }
+      ],
+      "mcpDeps": []
+    },
+    {
       "name": "jupyter-notebook",
       "dir": "plugins/jupyter-notebook",
       "version": "0.2.1",
@@ -1337,6 +1372,91 @@
       "mcpDeps": []
     },
     {
+      "name": "legal",
+      "dir": "plugins/legal",
+      "version": "0.4.1",
+      "displayName": "法律",
+      "descriptionZh": "统一法律工作流：23 个法律技能、7 个国内商业法律数据库插件、美/欧/日/港 4 个官方法源，以及检索原文自动本地保存。",
+      "descriptionEn": "Unified legal workflow with 23 skills, seven domestic legal database plugins via ZCode ToolHub, four official overseas legal sources (US federal, EU, Japan, Hong Kong), and automatic local source capture.",
+      "category": null,
+      "requiresPaidPlan": true,
+      "tier": "blocked-host",
+      "portableAfterRewrite": false,
+      "reasons": [
+        "MCP 依赖 ZCode 宿主变量启动（legal-us-federal、legal-eu-official、legal-jp-egov、legal-hk-official）",
+        "hooks 使用 ZCode 专有 `type:\"process\"` + `args` 结构，Claude Code 只认 `type:\"command\"` + 单条命令字符串，这些 hook 不会执行（技能/命令/MCP 不受影响）",
+        "hooks 命令里写死 `${ZCODE_PLUGIN_ROOT}`，其它 agent 不会展开该变量"
+      ],
+      "claude": {
+        "source": "generated",
+        "identical": true,
+        "stripped": [],
+        "plainMcp": true,
+        "sticky": [],
+        "mcpServers": [
+          "legal-us-federal",
+          "legal-eu-official",
+          "legal-jp-egov",
+          "legal-hk-official"
+        ]
+      },
+      "zcodeMcpServers": [
+        "legal-us-federal",
+        "legal-eu-official",
+        "legal-jp-egov",
+        "legal-hk-official"
+      ],
+      "components": {
+        "declared": [],
+        "skills": 23,
+        "agents": 0,
+        "commands": 0,
+        "hooks": true,
+        "ui": false
+      },
+      "hookFormat": {
+        "files": [
+          "hooks/hooks.json"
+        ],
+        "zcodeProcessType": true,
+        "needsHost": true,
+        "missing": []
+      },
+      "mcpServers": [
+        {
+          "name": "legal-us-federal",
+          "transport": "stdio",
+          "command": "node",
+          "kind": "host-vars",
+          "missing": []
+        },
+        {
+          "name": "legal-eu-official",
+          "transport": "stdio",
+          "command": "node",
+          "kind": "host-vars",
+          "missing": []
+        },
+        {
+          "name": "legal-jp-egov",
+          "transport": "stdio",
+          "command": "node",
+          "kind": "host-vars",
+          "missing": []
+        },
+        {
+          "name": "legal-hk-official",
+          "transport": "stdio",
+          "command": "node",
+          "kind": "host-vars",
+          "missing": []
+        }
+      ],
+      "mcpDeps": [
+        "node"
+      ]
+    },
+    {
       "name": "libtv-cli",
       "dir": "plugins/libtv-cli",
       "version": "0.2.0",
@@ -1467,43 +1587,53 @@
       ]
     },
     {
-      "name": "model-deals",
-      "dir": "plugins/model-deals",
-      "version": "0.1.1",
-      "displayName": "交易测算",
-      "descriptionZh": "【一级市场与银行】交易测算:并购增厚/摊薄、资金来源与用途及形式资本结构、可比交易、募投与摊薄",
-      "descriptionEn": "Transaction structuring and modeling: accretion/dilution analysis, sources and uses with pro-forma capital structure, precedent-transaction comps, and capital-raise dilution modeling for M&A, IPO, placements, and rights issues",
+      "name": "mozlen",
+      "dir": "plugins/mozlen",
+      "version": "0.1.0",
+      "displayName": "摩知轮",
+      "descriptionZh": "通过 ZCode ToolHub 检索摩知轮商标信息、近似商标、权利状态与知识产权数据。",
+      "descriptionEn": "Query China trademark filings, similarity, status, and IP portfolio data in Mozlen via ZCode ToolHub.",
       "category": null,
       "requiresPaidPlan": true,
-      "tier": "skills-only",
-      "portableAfterRewrite": true,
+      "tier": "blocked-host",
+      "portableAfterRewrite": false,
       "reasons": [
-        "ZCode 版靠 4 个宿主托管 MCP（hexin-stock、finance-search、wind-stock、wind-docs）提供数据，上游自带的 Claude 变体已把这层移除：技能照常可用，托管数据能力不可用"
+        "1 个 MCP 服务走 `${ZCODE_BASE_URL}` + ZCode 官方 JWT 鉴权（mozlen）",
+        "宿主托管 MCP 声明在根目录 `.mcp.json` 里（mozlen），删掉它要改上游字节，本仓库不做"
       ],
       "claude": {
-        "source": "upstream",
-        "identical": false,
+        "source": "generated",
+        "identical": true,
         "stripped": [],
-        "plainMcp": false,
-        "sticky": [],
-        "mcpServers": []
+        "plainMcp": true,
+        "sticky": [
+          "mozlen"
+        ],
+        "mcpServers": [
+          "mozlen"
+        ]
       },
       "zcodeMcpServers": [
-        "hexin-stock",
-        "finance-search",
-        "wind-stock",
-        "wind-docs"
+        "mozlen"
       ],
       "components": {
         "declared": [],
-        "skills": 6,
-        "agents": 1,
-        "commands": 4,
+        "skills": 0,
+        "agents": 0,
+        "commands": 0,
         "hooks": false,
         "ui": false
       },
       "hookFormat": null,
-      "mcpServers": [],
+      "mcpServers": [
+        {
+          "name": "mozlen",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        }
+      ],
       "mcpDeps": []
     },
     {
@@ -1693,87 +1823,133 @@
       ]
     },
     {
-      "name": "pick-funds",
-      "dir": "plugins/pick-funds",
+      "name": "pkulaw",
+      "dir": "plugins/pkulaw",
       "version": "0.1.1",
-      "displayName": "基金研究",
-      "descriptionZh": "【二级市场】基金选品:多条件筛选、基金与经理画像、持仓风格与重合度分析",
-      "descriptionEn": "Fund and fund-manager research: multi-criteria fund screening, fund and manager profiles, holdings and style analysis, and shortlist comparisons for funds, ETFs, and LOFs",
+      "displayName": "北大法宝",
+      "descriptionZh": "使用北大法宝检索法规、条文与案例，核对法律引用。",
+      "descriptionEn": "Search Chinese laws, articles and cases in PKULaw and check legal citations.",
       "category": null,
       "requiresPaidPlan": true,
-      "tier": "skills-only",
-      "portableAfterRewrite": true,
+      "tier": "blocked-host",
+      "portableAfterRewrite": false,
       "reasons": [
-        "ZCode 版靠 6 个宿主托管 MCP（hexin-fund、hexin-index、hexin-stock、finance-search、wind-fund、wind-docs）提供数据，上游自带的 Claude 变体已把这层移除：技能照常可用，托管数据能力不可用"
+        "9 个 MCP 服务走 `${ZCODE_BASE_URL}` + ZCode 官方 JWT 鉴权（law-search、law-keyword、articles、case-search、case-keyword、law-citations、case-numbers、citation-check、citation-links）",
+        "宿主托管 MCP 声明在根目录 `.mcp.json` 里（law-search、law-keyword、articles、case-search、case-keyword、law-citations、case-numbers、citation-check、citation-links），删掉它要改上游字节，本仓库不做"
       ],
       "claude": {
-        "source": "upstream",
-        "identical": false,
+        "source": "generated",
+        "identical": true,
         "stripped": [],
-        "plainMcp": false,
-        "sticky": [],
-        "mcpServers": []
+        "plainMcp": true,
+        "sticky": [
+          "law-search",
+          "law-keyword",
+          "articles",
+          "case-search",
+          "case-keyword",
+          "law-citations",
+          "case-numbers",
+          "citation-check",
+          "citation-links"
+        ],
+        "mcpServers": [
+          "law-search",
+          "law-keyword",
+          "articles",
+          "case-search",
+          "case-keyword",
+          "law-citations",
+          "case-numbers",
+          "citation-check",
+          "citation-links"
+        ]
       },
       "zcodeMcpServers": [
-        "hexin-fund",
-        "hexin-index",
-        "hexin-stock",
-        "finance-search",
-        "wind-fund",
-        "wind-docs"
+        "law-search",
+        "law-keyword",
+        "articles",
+        "case-search",
+        "case-keyword",
+        "law-citations",
+        "case-numbers",
+        "citation-check",
+        "citation-links"
       ],
       "components": {
         "declared": [],
-        "skills": 7,
-        "agents": 1,
-        "commands": 5,
+        "skills": 0,
+        "agents": 0,
+        "commands": 0,
         "hooks": false,
         "ui": false
       },
       "hookFormat": null,
-      "mcpServers": [],
-      "mcpDeps": []
-    },
-    {
-      "name": "read-macro",
-      "dir": "plugins/read-macro",
-      "version": "0.1.1",
-      "displayName": "宏观策略",
-      "descriptionZh": "【二级市场】自上而下:宏观仪表盘、指数估值分位与盈利归因、大类资产配置观点、政策与产业规划跟踪",
-      "descriptionEn": "Top-down macro and strategy work: macro dashboards across growth/inflation/liquidity/credit, index valuation percentiles and earnings attribution, cross-asset allocation views, and policy and industrial-plan tracking",
-      "category": null,
-      "requiresPaidPlan": true,
-      "tier": "skills-only",
-      "portableAfterRewrite": true,
-      "reasons": [
-        "ZCode 版靠 6 个宿主托管 MCP（hexin-index、hexin-stock、finance-search、wind-index、wind-economic、wind-docs）提供数据，上游自带的 Claude 变体已把这层移除：技能照常可用，托管数据能力不可用"
+      "mcpServers": [
+        {
+          "name": "law-search",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "law-keyword",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "articles",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "case-search",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "case-keyword",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "law-citations",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "case-numbers",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "citation-check",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "citation-links",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        }
       ],
-      "claude": {
-        "source": "upstream",
-        "identical": false,
-        "stripped": [],
-        "plainMcp": false,
-        "sticky": [],
-        "mcpServers": []
-      },
-      "zcodeMcpServers": [
-        "hexin-index",
-        "hexin-stock",
-        "finance-search",
-        "wind-index",
-        "wind-economic",
-        "wind-docs"
-      ],
-      "components": {
-        "declared": [],
-        "skills": 6,
-        "agents": 1,
-        "commands": 4,
-        "hooks": false,
-        "ui": false
-      },
-      "hookFormat": null,
-      "mcpServers": [],
       "mcpDeps": []
     },
     {
@@ -1859,41 +2035,53 @@
       "mcpDeps": []
     },
     {
-      "name": "run-fpa",
-      "dir": "plugins/run-fpa",
+      "name": "sec-search",
+      "dir": "plugins/sec-search",
       "version": "0.1.1",
-      "displayName": "经营分析",
-      "descriptionZh": "【企业财务】财务部与FP&A:管理报表、13周滚动现金流预测、预算差异分析、情景与盈亏平衡、投入决策测算、上市同业对标",
-      "descriptionEn": "Corporate finance and FP&A: management reporting off a closed ledger, rolling cash-flow forecasts, budget-versus-actual variance analysis, scenario and break-even analysis, and peer benchmarking against listed comparables",
+      "displayName": "SEC",
+      "descriptionZh": "SEC EDGAR 美股申报文件与上市公司披露检索 MCP 服务。",
+      "descriptionEn": "MCP service for SEC EDGAR filing search and public-company disclosures.",
       "category": null,
       "requiresPaidPlan": true,
-      "tier": "skills-only",
-      "portableAfterRewrite": true,
+      "tier": "blocked-host",
+      "portableAfterRewrite": false,
       "reasons": [
-        "ZCode 版靠 2 个宿主托管 MCP（hexin-stock、wind-economic）提供数据，上游自带的 Claude 变体已把这层移除：技能照常可用，托管数据能力不可用"
+        "1 个 MCP 服务走 `${ZCODE_BASE_URL}` + ZCode 官方 JWT 鉴权（sec-search）",
+        "宿主托管 MCP 声明在根目录 `.mcp.json` 里（sec-search），删掉它要改上游字节，本仓库不做"
       ],
       "claude": {
-        "source": "upstream",
-        "identical": false,
+        "source": "generated",
+        "identical": true,
         "stripped": [],
-        "plainMcp": false,
-        "sticky": [],
-        "mcpServers": []
+        "plainMcp": true,
+        "sticky": [
+          "sec-search"
+        ],
+        "mcpServers": [
+          "sec-search"
+        ]
       },
       "zcodeMcpServers": [
-        "hexin-stock",
-        "wind-economic"
+        "sec-search"
       ],
       "components": {
         "declared": [],
-        "skills": 10,
-        "agents": 1,
-        "commands": 8,
+        "skills": 0,
+        "agents": 0,
+        "commands": 0,
         "hooks": false,
         "ui": false
       },
       "hookFormat": null,
-      "mcpServers": [],
+      "mcpServers": [
+        {
+          "name": "sec-search",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        }
+      ],
       "mcpDeps": []
     },
     {
@@ -1983,7 +2171,7 @@
     {
       "name": "tianyancha",
       "dir": "plugins/tianyancha",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "displayName": "天眼查",
       "descriptionZh": "天眼查企业信息查询 MCP 服务。",
       "descriptionEn": "MCP service for Tianyancha company information queries.",
@@ -2267,45 +2455,6 @@
       ]
     },
     {
-      "name": "vet-companies",
-      "dir": "plugins/vet-companies",
-      "version": "0.1.2",
-      "displayName": "企业尽调",
-      "descriptionZh": "【一级市场与银行】企业排查:尽调报告、关联方与供应链图谱、失信涉诉质押风险快扫",
-      "descriptionEn": "Counterparty and company due diligence: structured DD reports, related-party and supply-chain mapping, and risk scans (litigation, dishonesty records, pledges, penalties) for Chinese enterprises",
-      "category": null,
-      "requiresPaidPlan": true,
-      "tier": "skills-only",
-      "portableAfterRewrite": true,
-      "reasons": [
-        "ZCode 版靠 3 个宿主托管 MCP（tianyancha、hexin-bond、wind-docs）提供数据，上游自带的 Claude 变体已把这层移除：技能照常可用，托管数据能力不可用"
-      ],
-      "claude": {
-        "source": "upstream",
-        "identical": false,
-        "stripped": [],
-        "plainMcp": false,
-        "sticky": [],
-        "mcpServers": []
-      },
-      "zcodeMcpServers": [
-        "tianyancha",
-        "hexin-bond",
-        "wind-docs"
-      ],
-      "components": {
-        "declared": [],
-        "skills": 5,
-        "agents": 1,
-        "commands": 3,
-        "hooks": false,
-        "ui": false
-      },
-      "hookFormat": null,
-      "mcpServers": [],
-      "mcpDeps": []
-    },
-    {
       "name": "video-agent-kit",
       "dir": "plugins/video-agent-kit",
       "version": "0.5.1",
@@ -2411,47 +2560,6 @@
       "mcpDeps": []
     },
     {
-      "name": "watch-positions",
-      "dir": "plugins/watch-positions",
-      "version": "0.1.1",
-      "displayName": "持仓跟踪",
-      "descriptionZh": "【二级市场】持仓跟踪:自选股清单、带异动归因的盘后复盘、持仓事件分级提醒",
-      "descriptionEn": "Watchlist and portfolio monitoring: after-close recaps, position event alerts (announcements, pledges, lockup expiries), and intraday move attribution for A/H/US names",
-      "category": null,
-      "requiresPaidPlan": true,
-      "tier": "skills-only",
-      "portableAfterRewrite": true,
-      "reasons": [
-        "ZCode 版靠 5 个宿主托管 MCP（hexin-stock、hexin-index、finance-search、wind-stock、wind-docs）提供数据，上游自带的 Claude 变体已把这层移除：技能照常可用，托管数据能力不可用"
-      ],
-      "claude": {
-        "source": "upstream",
-        "identical": false,
-        "stripped": [],
-        "plainMcp": false,
-        "sticky": [],
-        "mcpServers": []
-      },
-      "zcodeMcpServers": [
-        "hexin-stock",
-        "hexin-index",
-        "finance-search",
-        "wind-stock",
-        "wind-docs"
-      ],
-      "components": {
-        "declared": [],
-        "skills": 6,
-        "agents": 1,
-        "commands": 4,
-        "hooks": false,
-        "ui": false
-      },
-      "hookFormat": null,
-      "mcpServers": [],
-      "mcpDeps": []
-    },
-    {
       "name": "wecom-cli",
       "dir": "plugins/wecom-cli",
       "version": "0.1.1",
@@ -2487,17 +2595,17 @@
     {
       "name": "wind",
       "dir": "plugins/wind",
-      "version": "0.1.0",
+      "version": "0.2.2",
       "displayName": "Wind 万得",
-      "descriptionZh": "万得股票、海外股票、指数、基金、债券、宏观经济与公告研报数据 MCP 服务。",
-      "descriptionEn": "MCP services for Wind stock, global stock, index, fund, bond, economic, and document data.",
+      "descriptionZh": "万得股票、指数、基金、债券、宏观经济、公告研报与分析指标 MCP 服务。",
+      "descriptionEn": "MCP services for Wind stock, index, fund, bond, economic, document, and analytics data.",
       "category": null,
       "requiresPaidPlan": true,
       "tier": "blocked-host",
       "portableAfterRewrite": false,
       "reasons": [
-        "7 个 MCP 服务走 `${ZCODE_BASE_URL}` + ZCode 官方 JWT 鉴权（wind-stock、wind-index、wind-fund、wind-bond、wind-economic、wind-docs、wind-global-stock）",
-        "宿主托管 MCP 声明在根目录 `.mcp.json` 里（wind-stock、wind-index、wind-fund、wind-bond、wind-economic、wind-docs、wind-global-stock），删掉它要改上游字节，本仓库不做"
+        "7 个 MCP 服务走 `${ZCODE_BASE_URL}` + ZCode 官方 JWT 鉴权（wind-stock、wind-index、wind-fund、wind-bond、wind-economic、wind-docs、wind-analytics）",
+        "宿主托管 MCP 声明在根目录 `.mcp.json` 里（wind-stock、wind-index、wind-fund、wind-bond、wind-economic、wind-docs、wind-analytics），删掉它要改上游字节，本仓库不做"
       ],
       "claude": {
         "source": "generated",
@@ -2511,7 +2619,7 @@
           "wind-bond",
           "wind-economic",
           "wind-docs",
-          "wind-global-stock"
+          "wind-analytics"
         ],
         "mcpServers": [
           "wind-stock",
@@ -2520,7 +2628,7 @@
           "wind-bond",
           "wind-economic",
           "wind-docs",
-          "wind-global-stock"
+          "wind-analytics"
         ]
       },
       "zcodeMcpServers": [
@@ -2530,7 +2638,7 @@
         "wind-bond",
         "wind-economic",
         "wind-docs",
-        "wind-global-stock"
+        "wind-analytics"
       ],
       "components": {
         "declared": [],
@@ -2585,7 +2693,7 @@
           "missing": []
         },
         {
-          "name": "wind-global-stock",
+          "name": "wind-analytics",
           "transport": "http",
           "command": null,
           "kind": "hosted",
@@ -2646,47 +2754,63 @@
       ]
     },
     {
-      "name": "write-research",
-      "dir": "plugins/write-research",
+      "name": "yuandian",
+      "dir": "plugins/yuandian",
       "version": "0.1.1",
-      "displayName": "权益研究",
-      "descriptionZh": "【二级市场】研究产出:深度研报、行业分析、财报点评、DCF/LBO/三表估值模型",
-      "descriptionEn": "End-to-end investment research reports, sector analysis, earnings updates, and valuation models",
+      "displayName": "法律元典",
+      "descriptionZh": "使用法律元典检索法律法规与案例文书。",
+      "descriptionEn": "Search Chinese laws and case documents in YuanDian.",
       "category": null,
       "requiresPaidPlan": true,
-      "tier": "skills-only",
-      "portableAfterRewrite": true,
+      "tier": "blocked-host",
+      "portableAfterRewrite": false,
       "reasons": [
-        "ZCode 版靠 8 个宿主托管 MCP（sec-search、hexin-stock、hexin-global-stock、hexin-index、wind-stock、finance-search、wind-economic、wind-docs）提供数据，上游自带的 Claude 变体已把这层移除：技能照常可用，托管数据能力不可用"
+        "2 个 MCP 服务走 `${ZCODE_BASE_URL}` + ZCode 官方 JWT 鉴权（law、case）",
+        "宿主托管 MCP 声明在根目录 `.mcp.json` 里（law、case），删掉它要改上游字节，本仓库不做"
       ],
       "claude": {
-        "source": "upstream",
-        "identical": false,
+        "source": "generated",
+        "identical": true,
         "stripped": [],
-        "plainMcp": false,
-        "sticky": [],
-        "mcpServers": []
+        "plainMcp": true,
+        "sticky": [
+          "law",
+          "case"
+        ],
+        "mcpServers": [
+          "law",
+          "case"
+        ]
       },
       "zcodeMcpServers": [
-        "sec-search",
-        "hexin-stock",
-        "hexin-global-stock",
-        "hexin-index",
-        "wind-stock",
-        "finance-search",
-        "wind-economic",
-        "wind-docs"
+        "law",
+        "case"
       ],
       "components": {
         "declared": [],
-        "skills": 17,
-        "agents": 1,
-        "commands": 13,
+        "skills": 0,
+        "agents": 0,
+        "commands": 0,
         "hooks": false,
         "ui": false
       },
       "hookFormat": null,
-      "mcpServers": [],
+      "mcpServers": [
+        {
+          "name": "law",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "case",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        }
+      ],
       "mcpDeps": []
     },
     {
@@ -2722,6 +2846,186 @@
       },
       "hookFormat": null,
       "mcpServers": [],
+      "mcpDeps": []
+    },
+    {
+      "name": "zhihuiya",
+      "dir": "plugins/zhihuiya",
+      "version": "0.1.0",
+      "displayName": "智慧芽",
+      "descriptionZh": "通过 ZCode ToolHub 接入智慧芽全球专利检索、专利价值与诉讼分析、技术全景及无形资产数据。",
+      "descriptionEn": "Search global patents, patent valuation, dispute risk, landscape analytics, and intangible assets in PatSnap (Zhihuiya) via ZCode ToolHub.",
+      "category": null,
+      "requiresPaidPlan": true,
+      "tier": "blocked-host",
+      "portableAfterRewrite": false,
+      "reasons": [
+        "14 个 MCP 服务走 `${ZCODE_BASE_URL}` + ZCode 官方 JWT 鉴权（patent-dispute、patent-value、patent-analysis、patent-mining、patent-briefing、patent-landscape、patent-visual、intangible-assets、document-processing、patsnap-analytics、patsnap-web-search、patsnap-workspace、landscape-projects、s-telecom-mcp-tools）",
+        "宿主托管 MCP 声明在根目录 `.mcp.json` 里（patent-dispute、patent-value、patent-analysis、patent-mining、patent-briefing、patent-landscape、patent-visual、intangible-assets、document-processing、patsnap-analytics、patsnap-web-search、patsnap-workspace、landscape-projects、s-telecom-mcp-tools），删掉它要改上游字节，本仓库不做"
+      ],
+      "claude": {
+        "source": "generated",
+        "identical": true,
+        "stripped": [],
+        "plainMcp": true,
+        "sticky": [
+          "patent-dispute",
+          "patent-value",
+          "patent-analysis",
+          "patent-mining",
+          "patent-briefing",
+          "patent-landscape",
+          "patent-visual",
+          "intangible-assets",
+          "document-processing",
+          "patsnap-analytics",
+          "patsnap-web-search",
+          "patsnap-workspace",
+          "landscape-projects",
+          "s-telecom-mcp-tools"
+        ],
+        "mcpServers": [
+          "patent-dispute",
+          "patent-value",
+          "patent-analysis",
+          "patent-mining",
+          "patent-briefing",
+          "patent-landscape",
+          "patent-visual",
+          "intangible-assets",
+          "document-processing",
+          "patsnap-analytics",
+          "patsnap-web-search",
+          "patsnap-workspace",
+          "landscape-projects",
+          "s-telecom-mcp-tools"
+        ]
+      },
+      "zcodeMcpServers": [
+        "patent-dispute",
+        "patent-value",
+        "patent-analysis",
+        "patent-mining",
+        "patent-briefing",
+        "patent-landscape",
+        "patent-visual",
+        "intangible-assets",
+        "document-processing",
+        "patsnap-analytics",
+        "patsnap-web-search",
+        "patsnap-workspace",
+        "landscape-projects",
+        "s-telecom-mcp-tools"
+      ],
+      "components": {
+        "declared": [],
+        "skills": 0,
+        "agents": 0,
+        "commands": 0,
+        "hooks": false,
+        "ui": false
+      },
+      "hookFormat": null,
+      "mcpServers": [
+        {
+          "name": "patent-dispute",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "patent-value",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "patent-analysis",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "patent-mining",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "patent-briefing",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "patent-landscape",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "patent-visual",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "intangible-assets",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "document-processing",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "patsnap-analytics",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "patsnap-web-search",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "patsnap-workspace",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "landscape-projects",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        },
+        {
+          "name": "s-telecom-mcp-tools",
+          "transport": "http",
+          "command": null,
+          "kind": "hosted",
+          "missing": []
+        }
+      ],
       "mcpDeps": []
     },
     {

@@ -11,19 +11,6 @@
   },
   "plugins": [
     {
-      "name": "accounting-and-reporting",
-      "description": "【企业财务】核算与报告:月结关账检查与阻断项、总账与明细账勾稽及交易级差异归因、科目映射与重分类、内部管理报表编制、三表勾稽复核",
-      "source": "./plugins/accounting-and-reporting",
-      "category": "finance",
-      "version": "0.1.1",
-      "author": {
-        "name": "Z.ai",
-        "url": "https://z.ai"
-      },
-      "homepage": "https://github.com/zai-org/zcode-plugins/tree/7c976c66f8c35e55810fac3684172f5ec96d2d68/plugins/accounting-and-reporting",
-      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/accounting-reporting/icon.png"
-    },
-    {
       "name": "alibaba-cloud-cli",
       "description": "阿里云 CLI 工作流：配置凭证与 profile，并安全执行云资源查询和操作。",
       "source": "./plugins/alibaba-cloud-cli",
@@ -33,7 +20,7 @@
         "name": "Z.ai",
         "url": "https://z.ai"
       },
-      "homepage": "https://github.com/zai-org/zcode-plugins/tree/7c976c66f8c35e55810fac3684172f5ec96d2d68/plugins/alibaba-cloud-cli",
+      "homepage": "https://github.com/zai-org/zcode-plugins/tree/77a251c34067427c4f2e79486bfd75dcca1c4052/plugins/alibaba-cloud-cli",
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/alibaba-cloud-cli/icon.png"
     },
     {
@@ -58,7 +45,7 @@
       "author": {
         "name": "TencentCloudBase"
       },
-      "homepage": "https://github.com/zai-org/zcode-plugins/tree/7c976c66f8c35e55810fac3684172f5ec96d2d68/plugins/cloudbase-skills",
+      "homepage": "https://github.com/zai-org/zcode-plugins/tree/77a251c34067427c4f2e79486bfd75dcca1c4052/plugins/cloudbase-skills",
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/cloudbase-skills/icon.png"
     },
     {
@@ -84,7 +71,7 @@
         "name": "Z.ai",
         "url": "https://z.ai"
       },
-      "homepage": "https://github.com/zai-org/zcode-plugins/tree/7c976c66f8c35e55810fac3684172f5ec96d2d68/plugins/gitlab",
+      "homepage": "https://github.com/zai-org/zcode-plugins/tree/77a251c34067427c4f2e79486bfd75dcca1c4052/plugins/gitlab",
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/gitlab/icon.png"
     },
     {
@@ -96,7 +83,7 @@
       "author": {
         "name": "ZCode"
       },
-      "homepage": "https://github.com/zai-org/zcode-plugins/tree/7c976c66f8c35e55810fac3684172f5ec96d2d68/plugins/godot",
+      "homepage": "https://github.com/zai-org/zcode-plugins/tree/77a251c34067427c4f2e79486bfd75dcca1c4052/plugins/godot",
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/godot/icon.png"
     },
     {
@@ -122,7 +109,7 @@
         "name": "kittimzhe",
         "url": "https://github.com/kittimzhe"
       },
-      "homepage": "https://github.com/zai-org/zcode-plugins/tree/7c976c66f8c35e55810fac3684172f5ec96d2d68/external_plugins/jev-decisions"
+      "homepage": "https://github.com/zai-org/zcode-plugins/tree/77a251c34067427c4f2e79486bfd75dcca1c4052/external_plugins/jev-decisions"
     },
     {
       "name": "lark-cli",
@@ -134,7 +121,7 @@
         "name": "Z.ai",
         "url": "https://z.ai"
       },
-      "homepage": "https://github.com/zai-org/zcode-plugins/tree/7c976c66f8c35e55810fac3684172f5ec96d2d68/plugins/lark-cli",
+      "homepage": "https://github.com/zai-org/zcode-plugins/tree/77a251c34067427c4f2e79486bfd75dcca1c4052/plugins/lark-cli",
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/lark-cli/icon.png"
     },
     {
@@ -147,7 +134,7 @@
         "name": "Z.ai",
         "url": "https://z.ai"
       },
-      "homepage": "https://github.com/zai-org/zcode-plugins/tree/7c976c66f8c35e55810fac3684172f5ec96d2d68/plugins/libtv-cli",
+      "homepage": "https://github.com/zai-org/zcode-plugins/tree/77a251c34067427c4f2e79486bfd75dcca1c4052/plugins/libtv-cli",
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/libtv-cli/icon.png"
     },
     {
@@ -160,7 +147,7 @@
         "name": "Z.ai",
         "url": "https://z.ai"
       },
-      "homepage": "https://github.com/zai-org/zcode-plugins/tree/7c976c66f8c35e55810fac3684172f5ec96d2d68/plugins/obsidian",
+      "homepage": "https://github.com/zai-org/zcode-plugins/tree/77a251c34067427c4f2e79486bfd75dcca1c4052/plugins/obsidian",
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/obsidian/icon.png"
     },
     {
@@ -173,7 +160,7 @@
         "name": "liuzhiqiang23",
         "url": "https://github.com/liuzhiqiang23"
       },
-      "homepage": "https://github.com/zai-org/zcode-plugins/tree/7c976c66f8c35e55810fac3684172f5ec96d2d68/external_plugins/ruic-card"
+      "homepage": "https://github.com/zai-org/zcode-plugins/tree/77a251c34067427c4f2e79486bfd75dcca1c4052/external_plugins/ruic-card"
     },
     {
       "name": "tencent-meeting-cli",
@@ -185,7 +172,7 @@
         "name": "Z.ai",
         "url": "https://z.ai"
       },
-      "homepage": "https://github.com/zai-org/zcode-plugins/tree/7c976c66f8c35e55810fac3684172f5ec96d2d68/plugins/tencent-meeting-cli",
+      "homepage": "https://github.com/zai-org/zcode-plugins/tree/77a251c34067427c4f2e79486bfd75dcca1c4052/plugins/tencent-meeting-cli",
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/tencent-meeting-cli/icon.png"
     },
     {
@@ -197,7 +184,7 @@
       "author": {
         "name": "Z.ai"
       },
-      "homepage": "https://github.com/zai-org/zcode-plugins/tree/7c976c66f8c35e55810fac3684172f5ec96d2d68/plugins/unity",
+      "homepage": "https://github.com/zai-org/zcode-plugins/tree/77a251c34067427c4f2e79486bfd75dcca1c4052/plugins/unity",
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/unity/icon.png"
     },
     {
@@ -209,7 +196,7 @@
       "author": {
         "name": "Z.ai"
       },
-      "homepage": "https://github.com/zai-org/zcode-plugins/tree/7c976c66f8c35e55810fac3684172f5ec96d2d68/plugins/unreal-engine",
+      "homepage": "https://github.com/zai-org/zcode-plugins/tree/77a251c34067427c4f2e79486bfd75dcca1c4052/plugins/unreal-engine",
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/unreal-engine/icon.png"
     },
     {
@@ -235,7 +222,7 @@
         "name": "Z.ai",
         "url": "https://z.ai"
       },
-      "homepage": "https://github.com/zai-org/zcode-plugins/tree/7c976c66f8c35e55810fac3684172f5ec96d2d68/plugins/github",
+      "homepage": "https://github.com/zai-org/zcode-plugins/tree/77a251c34067427c4f2e79486bfd75dcca1c4052/plugins/github",
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/github/icon.png"
     }
   ]

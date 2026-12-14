@@ -2,16 +2,6 @@
   "name": "zcode-plugins-zh",
   "plugins": [
     {
-      "name": "accounting-and-reporting",
-      "source": {
-        "source": "local",
-        "path": "./plugins/accounting-and-reporting"
-      },
-      "category": "finance",
-      "description": "【企业财务】核算与报告:月结关账检查与阻断项、总账与明细账勾稽及交易级差异归因、科目映射与重分类、内部管理报表编制、三表勾稽复核",
-      "version": "0.1.1"
-    },
-    {
       "name": "alibaba-cloud-cli",
       "source": {
         "source": "local",
